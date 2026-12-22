@@ -1,0 +1,163 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100f10"><title>Mafia • Palermo</title><style>
+*{box-sizing:border-box}body{background:#ede6d9;color:#271d1b;font:15px/1.5 Arial;margin:0 auto;padding:24px 4%;max-width:1250px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,h2,h3{font-family:Georgia;margin:0;font-weight:normal}h1{font-size:44px;letter-spacing:-2px}nav{position:sticky;top:0;background:#ede6d9f7;padding:12px 0;border-block:1px solid #baaf9f;z-index:3;display:flex;gap:18px;overflow:auto;white-space:nowrap}a{color:inherit;text-decoration:none}nav a:hover{color:#ac2027}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px}article{scroll-margin-top:58px;max-width:390px;width:100%;margin:auto}article:target main{outline:3px solid #bd8528;outline-offset:4px}h2{font-size:29px;margin:40px 0 14px;scroll-margin-top:65px}h3{font:600 14px Arial;margin:14px 0}main{height:630px;position:relative;border-radius:30px;background:radial-gradient(ellipse at top,#41191a,transparent 54%),#100f10;color:#fdf0d6;padding:19px 22px;text-align:center;border:5px solid #272326;box-shadow:0 10px 22px #29140026;display:flex;flex-direction:column}small,em{font: bold 10px Arial;letter-spacing:2px;text-transform:uppercase;color:#d5b47b}em{color:#8f2926}footer{margin-top:auto;padding-top:8px}b{display:block;font:30px Georgia;margin:14px 0}p{margin:9px 0 19px;color:#cfbeb2;font-size:14px}main a,.off{display:block;background:#b3232c;border-radius:8px;color:white;padding:13px;font-weight:bold;margin-top:10px;font-size:14px}main a:hover{filter:brightness(1.3);box-shadow:0 0 0 1px #dec095}.sub{border:1px solid #8f7554;background:#1b1615;color:#ebcd9b}.link{display:inline-block;color:#dec59f;background:none;padding:8px;font-size:13px}.off{background:#302d2d;color:#aba09b}label{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #ffffff20;font-size:14px}strong{color:#edca8c}i{font:normal 44px Georgia;letter-spacing:9px;display:block;margin:7px 0}svg{width:100%;height:246px;margin-top:12px}.card{border:1px solid var(--tone,#ac8456);border-radius:14px;background:linear-gradient(145deg,#ffffff09,transparent);padding:18px 10px;margin:22px 0 6px;box-shadow:inset 0 0 0 5px #120f10,inset 0 0 0 6px #89704e66}.card b{color:var(--tone,#f4d9ae);font-size:34px}.card svg{height:180px}.alert{background:#502020;color:#ffd1bb;padding:12px;border-radius:6px}ul{padding-left:20px;max-width:800px}li{margin-bottom:10px}
+
+main{height:auto;min-height:626px}section{align-items:start}article{margin:0 auto}aside{max-width:890px;margin-bottom:20px}nav a{font-weight:bold;font-size:14px}h2{border-top:1px solid #c6b7a2;padding-top:20px}aside p{color:#362b29;font-size:16px;margin:6px 0}aside strong{color:#942129}.role{border:1px solid #92433f;background:#47191b80;border-radius:12px;padding:18px;text-align:left;margin:10px 0}.role:last-child{background:#18383295;border-color:#386a62}.role small{color:#ff978d}.role:last-child small{color:#90d7c2}.role div{font:25px Georgia;margin-top:9px}.role div+div{border-top:1px solid #ffffff23;padding-top:9px}article:target main{outline-color:#be8128}header{gap:12px}h1{font-size:54px}summary{cursor:pointer} @media print{nav{display:none}section{grid-template-columns:repeat(3,1fr)}article,main{break-inside:avoid}body{zoom:.72;print-color-adjust:exact}h2{break-before:page}}
+
+body{background:#0e0c0e;color:#fdf0d6;max-width:480px;padding:0}main{min-height:100svh;border:0;border-radius:0;padding:28px 24px;box-shadow:none}input,button{font:inherit;color:inherit;border-radius:9px;padding:13px;background:#191617;border:1px solid #705548;min-width:0;width:100%}input{font-size:16px;margin:6px 0 12px}button{font-weight:bold;background:#b3232c;cursor:pointer;margin-top:9px}button:disabled{opacity:.55;cursor:default}button:active{transform:scale(.98)}.link{border:0;width:auto;min-height:44px}label{flex-wrap:wrap;text-align:left}label input[type=number]{width:80px;margin:0;text-align:center}form{display:flex;flex-direction:column;flex:1}output{color:#ffac91}#net{background:#4f2822;text-align:center;position:sticky;top:0;z-index:2}svg{height:min(32svh,260px)}button:hover{filter:brightness(1.2)}.logo{font:bold clamp(38px,13vw,60px) Georgia;letter-spacing:5px;margin:14px 0}.card{overflow-wrap:anywhere}label,.role{overflow-wrap:anywhere}.small{font-size:13px}#pin{letter-spacing:.4em}body:has(.secret){user-select:none}
+</style><div id="net" role="status"></div><main id="app"></main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+function art(type=0){
+let city=''
+for(let j=0;j<20;j++){let x=j*16,h=32+(j*37)%88;city+=`<rect x="${x}" y="${224-h}" width="17" height="${h}" fill="#211316"/><path d="M${x+5} ${230-h}v6m6 4v6m-6 8v6" stroke="#af5b39" stroke-width="2"/>`}
+return `<svg viewBox="0 0 320 240" aria-hidden="true"><circle cx="160" cy="120" r="110" fill="${['#bb302a','#54978c','#be914e'][type]}"/><circle cx="160" cy="120" r="104" stroke="#ffde99" stroke-opacity=".5" fill="none"/>${city}<path fill="#100f10" d="M0 215H320V240H0Z"/>${type===0?`<path fill="#0d0c0e" d="M26 240L49 199 116 168 120 146 100 105 54 95 60 88 96 84 110 35 143 31 193 39 211 90 265 109 248 115 215 116 198 146 194 169 271 200 295 240Z"/><path fill="#f5cf91" d="M102 81L106 68 204 78 209 91Z M116 110L143 116 130 122 139 143Z M121 149L153 171 144 194 111 164Z M193 148L165 171 177 194 201 165Z"/><path fill="#b72526" d="M151 180L166 180 170 192 164 199 174 240H142L155 199 147 191Z"/><path fill="#422327" d="M104 167L136 239 82 201 102 197 80 183Z M207 166L182 240 237 199 216 196 233 182Z"/>`:type===1?`<path fill="#111819" d="M138 38H182V85H230V128H182V177H138V128H90V85H138Z"/><path stroke="#ffefd0" fill="none" stroke-width="4" d="M57 107H132L144 90 157 132 172 74 185 108H264"/>`:`<path fill="#191315" d="M76 204V102L157 35 244 102V204Z"/><path fill="#ffe3a1" d="M130 100H153V126H130ZM161 100H184V126H161ZM130 134H153V160H130ZM161 134H184V160H161Z"/>`}</svg>`}
+const $=id=>document.getElementById(id), app=$('app'), keys=Object.keys;
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function rand(n){
+ const x=new Uint32Array(1),cap=4294967296-4294967296%n;
+ do crypto.getRandomValues(x);while(x[0]>=cap);
+ return x[0]%n
+}
+function deal(r){
+ const players=keys(r.people).filter(id=>id!==r.host)
+ if(players.length!==r.size)throw Error('The room is still filling.')
+ let deck=players.map((_,i)=>i<r.mafia?'Mafia':i<r.mafia+r.docs?'Doctor':'Villager')
+ for(let i=deck.length-1;i>0;i--){const j=rand(i+1);[deck[i],deck[j]]=[deck[j],deck[i]]}
+ r.cards=Object.fromEntries(players.map((p,i)=>[p,deck[i]]));r.round++;return r
+}
+function change(r,action,target,user,revision){
+ if(!r||r.host!==user||r.revision!==revision)throw Error('The room changed. Please try again.')
+ if(action==='close')return null
+ if(action==='transfer'){
+ if(!r.people[target]||target===user)throw Error('Choose another player.')
+ r.former=user;r.host=target;r.cards=null;r.round=0;r.swap++
+ }else deal(r)
+ r.revision++;return r
+}
+const uid=localStorage.mafiaUser||(localStorage.mafiaUser=crypto.randomUUID())
+let db,room,ref,pin,view='',target='',hidden=false,busy=false,online=false
+const btn=(t,a,c='',off=false)=>`<button type="button" data-do="${a}" class="${c}" ${off?'disabled':''}>${t}</button>`
+const label=(x,y)=>`<label>${x}<strong>${y}</strong></label>`
+const heading=(title,note='')=>`<b>${title}</b><p>${note}</p>`
+function show(tag,body,actions=''){
+ app.innerHTML=`<small>♦ &nbsp; ${tag} &nbsp; ♦</small>${body}<footer><output role="alert"></output>${actions}</footer>`
+}
+function home(){
+ view='';show('Palermo &nbsp; / &nbsp; 1932',art()+'<div class="logo">MAFIA</div><p>One table. Many secrets.<br>Who can you trust?</p>',btn('Host a game','host')+btn('Join a game','join','sub'))
+}
+function setup(host){
+ const counter=(key,t,n,min)=>`<label>${t}<input type="number" inputmode="numeric" required min="${min}" max="99" value="${n}" id="${key}"></label>`
+ show(host?'Host setup':'Join a game',heading(host?'Create a room':'Take a seat',host?'Count everyone except yourself.':'Ask the host for the four-digit PIN.')+
+ `<form><label>Your name<input required maxlength="24" autocomplete="off" id="name" placeholder="First name"></label>`+
+ (host?counter('size','Players',6,1)+counter('mafia','Mafia',2,0)+counter('docs','Doctors',1,0)+label('Villagers','<span id="v">3</span>'):'<label>Room PIN<input required id="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="0000"></label>')+
+ '<button style="margin-top:20px">'+(host?'Create room':'Join room')+'</button></form>',btn('Back','back','link'))
+ const form=app.querySelector('form')
+ if(host)form.oninput=()=>{$('v').textContent=+$('size').value-$('mafia').value-$('docs').value}
+ form.onsubmit=e=>{e.preventDefault();run(()=>enter(host))}
+}
+function joinRoom(r,name,id){
+ if(!r)throw Error('No open room matches that PIN.')
+ if(r.people[id])return r
+ if(r.cards)throw Error('This round has already started.')
+ if(keys(r.people).length>r.size)throw Error('All seats are taken.')
+ if(Object.values(r.people).some(n=>n.toLowerCase()===name.toLowerCase()))throw Error('That name is already taken.')
+ r.people[id]=name;r.revision++;return r
+}
+async function enter(host){
+ const name=$('name').value.trim()
+ if(!name)throw Error('Enter a name.')
+ for(let tries=0;tries<12;tries++){
+ const code=host?String(rand(10000)).padStart(4,'0'):$('pin').value
+ const path=db.ref('rooms/'+code)
+ let fresh
+ if(host){
+ const size=+$('size').value,mafia=+$('mafia').value,docs=+$('docs').value
+ if(size<mafia+docs)throw Error('Mafia and Doctors exceed the player count.')
+ fresh={size,mafia,docs,people:{[uid]:name},host:uid,round:0,revision:0,swap:0,token:crypto.randomUUID()}
+ }
+ const cache=path.on('value',()=>{})
+ try{await path.once('value')
+ let issue
+ const result=await path.transaction(r=>{
+ if(host)return r?undefined:fresh
+ try{return joinRoom(r,name,uid)}catch(e){issue=e;return undefined}
+ },undefined,false)
+ if(result.committed){listen(code,result.snapshot.val().token);return}
+ if(issue)throw issue
+ }finally{path.off('value',cache)}
+ }
+ throw Error('Please try another room.')
+}
+function listen(code,token){
+ pin=code;localStorage.mafiaSeat=code+':'+token
+ ref=db.ref('rooms/'+code)
+ ref.on('value',snap=>{
+ const next=snap.val()
+ if(!next||next.token!==token||!next.people?.[uid]){
+ detach();show('Palermo',art()+heading('The night is over','This room has closed.'),btn('Return home','back'));return
+ }
+ if(room?.revision===next.revision)return
+ hidden=false;view=''
+ if(room&&next.swap!==room.swap)view='notice'
+ room=next;render()
+ },()=>{detach();home();error('Could not open this room. Please try again.')})
+}
+function detach(){ref?.off();room=ref=null;delete localStorage.mafiaSeat;view=''}
+function render(){
+ const r=room,host=r.host===uid,others=keys(r.people).filter(id=>id!==r.host),name=id=>esc(r.people[id])
+ const tag=(host?'Host':'Player')+' &nbsp; / &nbsp; '+pin
+ const cancel=btn('Cancel','cancel','sub')
+ if(view==='notice')return show(tag,art()+heading(host?'Congratulations!':name(r.host)+' is hosting',host?'You are now the host of the game.<br>Please take the host seat.':(uid===r.former?'You’re now a player. ':'')+'The round has reset. Your seat is saved.'),btn('Open lobby','cancel'))
+ if(host&&view==='pick')return show(tag,heading('Pass the host seat','Choose your successor.')+others.map(id=>btn(name(id),'pick:'+esc(id),'sub')).join(''),cancel)
+ if(host&&view){
+ const [title,note,ok]=view==='close'?['Close the room?','Everyone will be disconnected and this PIN will stop working.','Close room']:view==='transfer'?['Hand over hosting to '+name(target)+'?','All game progress will be lost. You’ll become a player. Names, settings and PIN stay the same.','Yes, hand over hosting']:['Deal again?','All cards will be replaced. Anyone can draw the same role again.','Shuffle and deal']
+ return show(tag,art()+heading(title)+'<p class="alert">'+note+'</p>',btn(ok,'confirm')+cancel)
+ }
+ const controls=host?(others.length?btn('Hand over hosting','pick','link'):'')+btn('Close room','close','link'):''
+ if(!r.cards){
+ const left=r.size-others.length
+ return show('Room PIN','<i>'+pin+'</i><p>'+ (host?'Share this PIN with your players.':'Hosted by '+name(r.host))+'</p>'+label('Players',others.length+' of '+r.size)+others.map(id=>label(name(id),id===uid?'You':'Joined')).join(''),(host?btn(left?'Waiting for '+left+' more':'Assign roles','assign','',left>0):'<div class="off">Waiting for the host…</div>')+controls)
+ }
+ if(host){
+ const group=(role,t)=>'<div class="role"><small>'+t+'</small>'+ (others.filter(id=>r.cards[id]===role).map(id=>'<div>'+name(id)+'</div>').join('')||'<div>None</div>')+'</div>'
+ return show(tag,heading('Roles assigned')+'<section style="display:block">'+group('Mafia','Mafia')+group('Doctor','Doctors')+'</section>',btn('Reassign roles','again')+controls)
+ }
+ const role=r.cards[uid],j=['Mafia','Doctor','Villager'].indexOf(role)
+ show(tag,'<div role="alert" class="card secret" style="--tone:'+['#ff8276','#8ed9c7','#e5be81'][j]+'"><small>'+name(uid)+'</small>'+(hidden?'<div style="font:100px Georgia;margin:50px">♠</div>'+heading('Role hidden'):art(j)+heading(esc(role),'Keep your role a secret.'))+'</div>',btn(hidden?'Show my role':'Hide role','hide'))
+}
+function error(msg){app.querySelector('output').textContent=msg}
+async function run(fn){
+ if(busy)return
+ if(!online)return error('Waiting for a connection. Please retry.')
+ busy=true;error('Saving…')
+ try{await fn()}catch(e){error(e.message)}finally{busy=false}
+}
+app.onclick=e=>{
+ const a=e.target.closest('button')?.dataset.do
+ if(!a||busy)return
+ if(a==='back')return home()
+ if(a==='host'||a==='join')return setup(a==='host')
+ if(a==='confirm'||a==='assign'){
+ const rev=room.revision,action=a==='assign'?'deal':view,token=room.token
+ return run(async()=>{
+ let issue
+ const res=await ref.transaction(r=>{
+ try{if(r?.token!==token)throw Error('Room closed.');return change(r,action,target,uid,rev)}catch(e){issue=e;return undefined}
+ },undefined,false)
+ if(!res.committed)throw issue||Error('Try again.')
+ })
+ }
+ if(a==='hide')hidden=!hidden
+ else if(a.startsWith('pick:')){target=a.slice(5);view='transfer'}
+ else view=a==='cancel'?'':a
+ render()
+}
+home()
+try{
+ firebase.initializeApp({databaseURL:'https://mafia-a072f-default-rtdb.firebaseio.com',projectId:'mafia-a072f'})
+ db=firebase.database()
+ db.ref('.info/connected').on('value',s=>{online=s.val()===true;$('net').textContent=online?'':'Connecting to the table…'})
+ if(localStorage.mafiaSeat)listen(...localStorage.mafiaSeat.split(':'))
+}catch(e){error('Unable to connect. Reload the page.')}
+</script></html>
