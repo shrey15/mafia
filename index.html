@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100f10"><title>Mafia • Palermo</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100f10"><title>Mafia • Palermo | Voting</title><style>
 *{box-sizing:border-box}body{background:#ede6d9;color:#271d1b;font:15px/1.5 Arial;margin:0 auto;padding:24px 4%;max-width:1250px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,h2,h3{font-family:Georgia;margin:0;font-weight:normal}h1{font-size:44px;letter-spacing:-2px}nav{position:sticky;top:0;background:#ede6d9f7;padding:12px 0;border-block:1px solid #baaf9f;z-index:3;display:flex;gap:18px;overflow:auto;white-space:nowrap}a{color:inherit;text-decoration:none}nav a:hover{color:#ac2027}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px}article{scroll-margin-top:58px;max-width:390px;width:100%;margin:auto}article:target main{outline:3px solid #bd8528;outline-offset:4px}h2{font-size:29px;margin:40px 0 14px;scroll-margin-top:65px}h3{font:600 14px Arial;margin:14px 0}main{height:630px;position:relative;border-radius:30px;background:radial-gradient(ellipse at top,#41191a,transparent 54%),#100f10;color:#fdf0d6;padding:19px 22px;text-align:center;border:5px solid #272326;box-shadow:0 10px 22px #29140026;display:flex;flex-direction:column}small,em{font: bold 10px Arial;letter-spacing:2px;text-transform:uppercase;color:#d5b47b}em{color:#8f2926}footer{margin-top:auto;padding-top:8px}b{display:block;font:30px Georgia;margin:14px 0}p{margin:9px 0 19px;color:#cfbeb2;font-size:14px}main a,.off{display:block;background:#b3232c;border-radius:8px;color:white;padding:13px;font-weight:bold;margin-top:10px;font-size:14px}main a:hover{filter:brightness(1.3);box-shadow:0 0 0 1px #dec095}.sub{border:1px solid #8f7554;background:#1b1615;color:#ebcd9b}.link{display:inline-block;color:#dec59f;background:none;padding:8px;font-size:13px}.off{background:#302d2d;color:#aba09b}label{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #ffffff20;font-size:14px}strong{color:#edca8c}i{font:normal 44px Georgia;letter-spacing:9px;display:block;margin:7px 0}svg{width:100%;height:246px;margin-top:12px}.card{border:1px solid var(--tone,#ac8456);border-radius:14px;background:linear-gradient(145deg,#ffffff09,transparent);padding:18px 10px;margin:22px 0 6px;box-shadow:inset 0 0 0 5px #120f10,inset 0 0 0 6px #89704e66}.card b{color:var(--tone,#f4d9ae);font-size:34px}.card svg{height:180px}.alert{background:#502020;color:#ffd1bb;padding:12px;border-radius:6px}ul{padding-left:20px;max-width:800px}li{margin-bottom:10px}
 
 main{height:auto;min-height:626px}section{align-items:start}article{margin:0 auto}aside{max-width:890px;margin-bottom:20px}nav a{font-weight:bold;font-size:14px}h2{border-top:1px solid #c6b7a2;padding-top:20px}aside p{color:#362b29;font-size:16px;margin:6px 0}aside strong{color:#942129}.role{border:1px solid #92433f;background:#47191b80;border-radius:12px;padding:18px;text-align:left;margin:10px 0}.role:last-child{background:#18383295;border-color:#386a62}.role small{color:#ff978d}.role:last-child small{color:#90d7c2}.role div{font:25px Georgia;margin-top:9px}.role div+div{border-top:1px solid #ffffff23;padding-top:9px}article:target main{outline-color:#be8128}header{gap:12px}h1{font-size:54px}summary{cursor:pointer} @media print{nav{display:none}section{grid-template-columns:repeat(3,1fr)}article,main{break-inside:avoid}body{zoom:.72;print-color-adjust:exact}h2{break-before:page}}
 
 body{background:#0e0c0e;color:#fdf0d6;max-width:480px;padding:0}main{min-height:100svh;border:0;border-radius:0;padding:28px 24px;box-shadow:none}input,button{font:inherit;color:inherit;border-radius:9px;padding:13px;background:#191617;border:1px solid #705548;min-width:0;width:100%}input{font-size:16px;margin:6px 0 12px}button{font-weight:bold;background:#b3232c;cursor:pointer;margin-top:9px}button:disabled{opacity:.55;cursor:default}button:active{transform:scale(.98)}.link{border:0;width:auto;min-height:44px}label{flex-wrap:wrap;text-align:left}label input[type=number]{width:80px;margin:0;text-align:center}form{display:flex;flex-direction:column;flex:1}output{color:#ffac91}#net{background:#4f2822;text-align:center;position:sticky;top:0;z-index:2}svg{height:min(32svh,260px)}button:hover{filter:brightness(1.2)}.logo{font:bold clamp(38px,13vw,60px) Georgia;letter-spacing:5px;margin:14px 0}.card{overflow-wrap:anywhere}label,.role{overflow-wrap:anywhere}.small{font-size:13px}#pin{letter-spacing:.4em}body:has(.secret){user-select:none}
-</style><div id="net" role="status"></div><main id="app"></main>
+progress{width:100%;accent-color:#dcad63}summary{cursor:pointer;color:#ecc990;padding:14px}button,b{overflow-wrap:anywhere}.role div{font-size:21px}details{padding:4px 12px;background:#ffffff08;border-radius:12px;margin-bottom:12px}</style><div id="net" role="status"></div><main id="app"></main>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
@@ -20,6 +20,7 @@ function rand(n){
  return x[0]%n
 }
 function deal(r){
+ delete r.game
  const players=keys(r.people).filter(id=>id!==r.host)
  if(players.length!==r.size)throw Error('The room is still filling.')
  let deck=players.map((_,i)=>i<r.mafia?'Mafia':i<r.mafia+r.docs?'Doctor':'Villager')
@@ -31,12 +32,12 @@ function change(r,action,target,user,revision){
  if(action==='close')return null
  if(action==='transfer'){
  if(!r.people[target]||target===user)throw Error('Choose another player.')
- r.former=user;r.host=target;r.cards=null;r.round=0;r.swap++
+ delete r.game;r.former=user;r.host=target;r.cards=null;r.round=0;r.swap++
  }else deal(r)
  r.revision++;return r
 }
 const uid=localStorage.mafiaUser||(localStorage.mafiaUser=crypto.randomUUID())
-let db,room,ref,pin,view='',target='',hidden=false,busy=false,online=false
+let db,room,ref,pin,view='',target='',busy=false,online=false
 const btn=(t,a,c='',off=false)=>`<button type="button" data-do="${a}" class="${c}" ${off?'disabled':''}>${t}</button>`
 const label=(x,y)=>`<label>${x}<strong>${y}</strong></label>`
 const heading=(title,note='')=>`<b>${title}</b><p>${note}</p>`
@@ -98,7 +99,9 @@ function listen(code,token){
  detach();show('Palermo',art()+heading('The night is over','This room has closed.'),btn('Return home','back'));return
  }
  if(room?.revision===next.revision)return
- hidden=false;view=''
+ if(!room||turn(room)!==turn(next)){
+  view=next.cards&&uid!==next.host&&(!room||room.round!==next.round)&&state(next).phase==='night'&&state(next).day===1?'reveal':''
+ }
  if(room&&next.swap!==room.swap)view='notice'
  room=next;render()
  },()=>{detach();home();error('Could not open this room. Please try again.')})
@@ -110,8 +113,8 @@ function render(){
  const cancel=btn('Cancel','cancel','sub')
  if(view==='notice')return show(tag,art()+heading(host?'Congratulations!':name(r.host)+' is hosting',host?'You are now the host of the game.<br>Please take the host seat.':(uid===r.former?'You’re now a player. ':'')+'The round has reset. Your seat is saved.'),btn('Open lobby','cancel'))
  if(host&&view==='pick')return show(tag,heading('Pass the host seat','Choose your successor.')+others.map(id=>btn(name(id),'pick:'+esc(id),'sub')).join(''),cancel)
- if(host&&view){
- const [title,note,ok]=view==='close'?['Close the room?','Everyone will be disconnected and this PIN will stop working.','Close room']:view==='transfer'?['Hand over hosting to '+name(target)+'?','All game progress will be lost. You’ll become a player. Names, settings and PIN stay the same.','Yes, hand over hosting']:['Deal again?','All cards will be replaced. Anyone can draw the same role again.','Shuffle and deal']
+ if(host&&['close','transfer','again'].includes(view)){
+ const [title,note,ok]=view==='close'?['Close the room?','Everyone will be disconnected and this PIN will stop working.','Close room']:view==='transfer'?['Hand over hosting to '+name(target)+'?','All game progress will be lost. You’ll become a player. Names, settings and PIN stay the same.','Yes, hand over hosting']:['Deal again?','Voting and eliminations will reset. All cards will be replaced. Anyone can draw the same role again.','Shuffle and deal']
  return show(tag,art()+heading(title)+'<p class="alert">'+note+'</p>',btn(ok,'confirm')+cancel)
  }
  const controls=host?(others.length?btn('Hand over hosting','pick','link'):'')+btn('Close room','close','link'):''
@@ -119,12 +122,108 @@ function render(){
  const left=r.size-others.length
  return show('Room PIN','<i>'+pin+'</i><p>'+ (host?'Share this PIN with your players.':'Hosted by '+name(r.host))+'</p>'+label('Players',others.length+' of '+r.size)+others.map(id=>label(name(id),id===uid?'You':'Joined')).join(''),(host?btn(left?'Waiting for '+left+' more':'Assign roles','assign','',left>0):'<div class="off">Waiting for the host…</div>')+controls)
  }
- if(host){
- const group=(role,t)=>'<div class="role"><small>'+t+'</small>'+ (others.filter(id=>r.cards[id]===role).map(id=>'<div>'+name(id)+'</div>').join('')||'<div>None</div>')+'</div>'
- return show(tag,heading('Roles assigned')+'<section style="display:block">'+group('Mafia','Mafia')+group('Doctor','Doctors')+'</section>',btn('Reassign roles','again')+controls)
+ table(r,controls)
+}
+function state(r){return r.game||{phase:'night',day:1}}
+function living(r){return keys(r.cards).filter(id=>!state(r).out?.[id])}
+function winner(r){
+ const alive=living(r),m=alive.filter(id=>r.cards[id]==='Mafia').length
+ return !m?'Village':2*m>=alive.length?'Mafia':''
+}
+function expect(ok){if(!ok)throw Error('That action is no longer available. Check the current round.')}
+function ballot(r){
+ const g=state(r),alive=living(r)
+ return {alive,choices:g.runoff?keys(g.runoff):alive,count:keys(g.voted||{}).length}
+}
+function resolveVote(r){
+ const g=r.game,{count,choices}=ballot(r)
+ const max=Math.max(...choices.map(id=>g.tally?.[id]||0))
+ const leaders=choices.filter(id=>max&&g.tally[id]===max)
+ g.result={total:count,counts:Object.fromEntries(choices.map(id=>[id,g.tally?.[id]||0]))}
+ if(leaders.length===1){
+  g.removed=leaders[0];(g.out??={})[g.removed]=g.day
+  g.phase='result'
+ }else if(leaders.length&&!g.runoff){
+  g.runoff=Object.fromEntries(leaders.map(id=>[id,true]));g.phase='tie'
+ }else g.phase='result'
+ delete g.voted;delete g.tally
+}
+function advance(r,action,id,user,stamp){
+ expect(r.cards&&r.people[user])
+ const g=r.game??=state(r)
+ expect(stamp===turn(r))
+ const {alive,choices}=ballot(r)
+ if(action==='vote'){
+  expect(g.phase==='vote'&&alive.includes(user)&&!g.voted?.[user]&&user!==id&&choices.includes(id))
+  ;(g.voted??={})[user]=true
+  g.tally??={};g.tally[id]=(g.tally[id]||0)+1
+  if(keys(g.voted).length===alive.length)resolveVote(r)
+ }else{
+  expect(user===r.host&&!winner(r))
+  switch(action){
+  case 'night':
+   expect(g.phase==='night'&&(!id||alive.includes(id)))
+   if(id){(g.out??={})[id]=g.day;g.victim=id}
+   g.phase='discussion';break
+  case 'open':
+   expect(['discussion','tie'].includes(g.phase));g.phase='vote';delete g.result;break
+  case 'finish':
+   expect(g.phase==='vote');resolveVote(r);break
+  case 'next':
+   expect(g.phase==='result');r.game={day:g.day+1,phase:'night',...(g.out?{out:g.out}:{})};break
+  default:expect(false)
+  }
  }
+ r.revision++;return r
+}
+function turn(r){
+ const g=state(r)
+ return [r.swap,r.round,g.day,g.phase,!!g.runoff].join('/')
+}
+function table(r,controls){
+ const g=state(r),host=uid===r.host,dead=!!g.out?.[uid],win=winner(r)
+ const name=id=>esc(r.people[id]),{alive,choices,count}=ballot(r)
+ const tag=(host?'Host':name(uid))+' &nbsp; / &nbsp; '+pin
+ const cancel=btn('Cancel','cancel','sub')
+ const menu=host?btn('Reassign roles','again','sub')+controls:btn('Show my role','reveal','link')
+ const picker=(ids,verb)=>ids.map(id=>btn(name(id),verb+':'+esc(id),'sub')).join('')
+ if(view==='record'&&host)return show(tag,heading('Night '+g.day,'Who did the Mafia eliminate? If the Doctor saved them, choose no elimination.')+picker(alive,'victim'),btn('No elimination','save')+cancel)
+ if(['victim','save','cast','finish'].includes(view)){
+ const [question,note,yes]={
+ victim:['Eliminate '+name(target)+'?','They can watch but can no longer vote or receive votes.','Confirm elimination'],
+ save:['Everyone survived?','Move to the discussion without eliminating anyone.','Confirm no elimination'],
+ cast:['Vote for '+name(target)+'?','Your vote is final. Only totals are shown.','Confirm vote'],
+ finish:['Close voting now?',count+' of '+alive.length+' votes received. Only votes already cast will count.','Close voting']
+ }[view]
+ return show(tag,heading(question,note),btn(yes,'submitGame')+cancel)
+ }
+ let body='',action=''
+ const group=(role,t)=>'<div class="role"><small>'+t+'</small>'+(keys(r.cards).filter(id=>r.cards[id]===role).map(id=>'<div>'+name(id)+(g.out?.[id]?' <small>Out</small>':'')+'</div>').join('')||'<div>None</div>')+'</div>'
+ const summary=host?'<section style="display:block">'+group('Mafia','Mafia')+group('Doctor','Doctors')+'</section>':''
+ if(!host&&view==='reveal'){
  const role=r.cards[uid],j=['Mafia','Doctor','Villager'].indexOf(role)
- show(tag,'<div role="alert" class="card secret" style="--tone:'+['#ff8276','#8ed9c7','#e5be81'][j]+'"><small>'+name(uid)+'</small>'+(hidden?'<div style="font:100px Georgia;margin:50px">♠</div>'+heading('Role hidden'):art(j)+heading(esc(role),'Keep your role a secret.'))+'</div>',btn(hidden?'Show my role':'Hide role','hide'))
+ return show(tag,'<div role="alert" class="card secret" style="--tone:'+['#ff8276','#8ed9c7','#e5be81'][j]+'"><small>Your role</small>'+art(j)+heading(esc(role),'Keep your role a secret.')+'</div>',btn('Hide role','cancel'))
+ }
+ if(win)body+=heading(win+(win==='Village'?' wins':' win'),win==='Village'?'No Mafia remain.':'Mafia control at least half the remaining seats.')
+ if(dead)body+='<p class="alert">You’re out. Follow the rest of the game here.</p>'
+ if(g.phase==='night'&&!win){
+ body+=heading('Night '+g.day,host?'Run the night in person, then record the outcome.':'The host will announce the night’s outcome.')
+ if(host)action=btn('Record night outcome','record')
+ }else if(g.phase==='discussion'){
+ body+=heading(g.victim?name(g.victim)+' is out':'Everyone survived',win?'Night '+g.day:'Day '+g.day+' · Discuss in person before voting.')
+ if(host&&!win)action=btn('Open voting','open')
+ }else if(g.phase==='vote'){
+ body+=heading(g.runoff?'Runoff':'Voting is open','Day '+g.day+' · '+count+' of '+alive.length+' votes received')+'<progress aria-label="Votes received" max="'+alive.length+'" value="'+count+'"></progress>'
+ if(host)action=btn('Close voting early','finish')
+ else if(g.voted?.[uid])body+='<p>Vote recorded. Waiting for the result.</p>'
+ else if(!dead)body+='<p>Choose one suspect.</p>'+picker(choices.filter(id=>id!==uid),'ballot')
+ }else if(g.result){
+ const tie=g.phase==='tie'
+ body+=heading(tie?'Tied vote':g.removed?name(g.removed)+' is out':'No elimination',tie?'Runoff between '+keys(g.runoff).map(name).join(', '):!g.result.total?'No votes were cast.':!g.removed?'The runoff ended in a tie.':g.result.counts[g.removed]+' of '+g.result.total+' votes')
+ body+='<details '+(!host?'open':'')+'><summary>Vote totals</summary>'+keys(g.result.counts).sort((a,b)=>g.result.counts[b]-g.result.counts[a]).map(id=>label(name(id),g.result.counts[id])).join('')+'</details>'
+ if(host&&!win)action=tie?btn('Open runoff','open'):btn('Start night '+(g.day+1),'next')
+ }
+ show(tag,'<div aria-live="polite">'+body+'</div>'+summary,action+menu)
 }
 function error(msg){app.querySelector('output').textContent=msg}
 async function run(fn){
@@ -138,18 +237,22 @@ app.onclick=e=>{
  if(!a||busy)return
  if(a==='back')return home()
  if(a==='host'||a==='join')return setup(a==='host')
- if(a==='confirm'||a==='assign'){
+ if(a.startsWith('victim:')||a.startsWith('ballot:')){
+ target=a.split(':')[1];view=a.startsWith('victim:')?'victim':'cast';return render()
+ }
+ const cmd=a==='submitGame'?({victim:'night',save:'night',cast:'vote',finish:'finish'})[view]:['next','open'].includes(a)?a:null
+ if(a==='confirm'||a==='assign'||cmd){
+ const stamp=turn(room),chosen=view==='save'?'':target
  const rev=room.revision,action=a==='assign'?'deal':view,token=room.token
  return run(async()=>{
  let issue
  const res=await ref.transaction(r=>{
- try{if(r?.token!==token)throw Error('Room closed.');return change(r,action,target,uid,rev)}catch(e){issue=e;return undefined}
+ try{if(r?.token!==token)throw Error('Room closed.');return cmd?advance(r,cmd,chosen,uid,stamp):change(r,action,chosen,uid,rev)}catch(e){issue=e;return undefined}
  },undefined,false)
  if(!res.committed)throw issue||Error('Try again.')
  })
  }
- if(a==='hide')hidden=!hidden
- else if(a.startsWith('pick:')){target=a.slice(5);view='transfer'}
+ if(a.startsWith('pick:')){target=a.slice(5);view='transfer'}
  else view=a==='cancel'?'':a
  render()
 }
