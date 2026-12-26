@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100f10"><title>Mafia • Palermo | 2.6</title><style>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100f10"><title>Mafia • Palermo | 2.6.1</title><style>
 .presence{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:middle;background:currentColor;box-shadow:0 0 6px currentColor;color:#ff5757}.presence.connected{color:#39df89}
 *{box-sizing:border-box}body{background:#ede6d9;color:#271d1b;font:15px/1.5 Arial;margin:0 auto;padding:24px 4%;max-width:1250px}header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}h1,h2,h3{font-family:Georgia;margin:0;font-weight:normal}h1{font-size:44px;letter-spacing:-2px}nav{position:sticky;top:0;background:#ede6d9f7;padding:12px 0;border-block:1px solid #baaf9f;z-index:3;display:flex;gap:18px;overflow:auto;white-space:nowrap}a{color:inherit;text-decoration:none}nav a:hover{color:#ac2027}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:24px}article{scroll-margin-top:58px;max-width:390px;width:100%;margin:auto}article:target main{outline:3px solid #bd8528;outline-offset:4px}h2{font-size:29px;margin:40px 0 14px;scroll-margin-top:65px}h3{font:600 14px Arial;margin:14px 0}main{height:630px;position:relative;border-radius:30px;background:radial-gradient(ellipse at top,#41191a,transparent 54%),#100f10;color:#fdf0d6;padding:19px 22px;text-align:center;border:5px solid #272326;box-shadow:0 10px 22px #29140026;display:flex;flex-direction:column}small,em{font: bold 10px Arial;letter-spacing:2px;text-transform:uppercase;color:#d5b47b}em{color:#8f2926}footer{margin-top:auto;padding-top:8px}b{display:block;font:30px Georgia;margin:14px 0}p{margin:9px 0 19px;color:#cfbeb2;font-size:14px}main a,.off{display:block;background:#b3232c;border-radius:8px;color:white;padding:13px;font-weight:bold;margin-top:10px;font-size:14px}main a:hover{filter:brightness(1.3);box-shadow:0 0 0 1px #dec095}.sub{border:1px solid #8f7554;background:#1b1615;color:#ebcd9b}.link{display:inline-block;color:#dec59f;background:none;padding:8px;font-size:13px}.off{background:#302d2d;color:#aba09b}label{display:flex;align-items:center;justify-content:space-between;padding:12px 4px;border-bottom:1px solid #ffffff20;font-size:14px}strong{color:#edca8c}i{font:normal 44px Georgia;letter-spacing:9px;display:block;margin:7px 0}svg{width:100%;height:246px;margin-top:12px}.card{border:1px solid var(--tone,#ac8456);border-radius:14px;background:linear-gradient(145deg,#ffffff09,transparent);padding:18px 10px;margin:22px 0 6px;box-shadow:inset 0 0 0 5px #120f10,inset 0 0 0 6px #89704e66}.card b{color:var(--tone,#f4d9ae);font-size:34px}.card svg{height:180px}.alert{background:#502020;color:#ffd1bb;padding:12px;border-radius:6px}ul{padding-left:20px;max-width:800px}li{margin-bottom:10px}
 
@@ -253,6 +253,14 @@ function joinRoom(r,name,id){
  if(Object.values(r.people).some(n=>n.toLowerCase()===name.toLowerCase()))throw Error('That name is already taken.')
  r.people[id]=name;r.revision++;return r
 }
+// Keep the existing Firebase room schema. Reserve a UUID prefix for EVM rooms.
+const evmPrefix='b0a1107e'
+function roomToken(evm){
+ let token=crypto.randomUUID()
+ if(evm)return evmPrefix+token.slice(evmPrefix.length)
+ while(token.startsWith(evmPrefix))token=crypto.randomUUID()
+ return token
+}
 async function enter(host){
  const name=$('name').value.trim()
  if(!name)throw Error('Enter a name.')
@@ -263,7 +271,7 @@ async function enter(host){
  if(host){
  const size=+$('size').value,mafia=+$('mafia').value,docs=+$('docs').value
  if(size<mafia+docs)throw Error('Mafia and Doctors exceed the player count.')
- fresh={size,mafia,docs,...($('bjp').checked?{bjp:true}:{}),people:{[uid]:name},host:uid,round:0,revision:0,swap:0,token:crypto.randomUUID()}
+ fresh={size,mafia,docs,people:{[uid]:name},host:uid,round:0,revision:0,swap:0,token:roomToken($('bjp').checked)}
  }
  const cache=path.on('value',()=>{})
  try{await path.once('value')
@@ -492,7 +500,7 @@ app.onclick=e=>{
  if(cmd==='vote'&&room&&(state(room).voted?.[uid]||stamp!==turn(room))){view='';render();return}
  throw issue||Error('Try again.')
  }
- if(cmd==='vote'&&room?.token===token&&room.bjp===true)playEvm()
+ if(cmd==='vote'&&room?.token===token&&token.startsWith(evmPrefix))playEvm()
  if(action==='close'&&(!room||room.token===token)){detach();home()}
  }finally{if(submit)submit.disabled=false}
  })
